@@ -1,0 +1,28 @@
+{
+  "routing": {
+    "tweets": 2811774,
+    "roots": 787346,
+    "eligible_triplets": 286748,
+    "distinct_windows": 249569
+  },
+  "review": {
+    "pre": {
+      "tie": 20,
+      "better": 8,
+      "worse": 10,
+      "mixed": 2
+    },
+    "post": {
+      "tie": 22,
+      "better": 5,
+      "worse": 12,
+      "mixed": 1
+    }
+  },
+  "decision": "Keep baseline for release; pre and post remain shadow. Preserve concrete local improvements and feed losses to review calibration. Main automatic grades are not acceptance gold.",
+  "calibration": {
+    "n": 25,
+    "changed": 3,
+    "origin": "seen-sample development replay, no generalization claim"
+  }
+}

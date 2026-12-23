@@ -1,0 +1,47 @@
+{
+  "A": {
+    "n": 12,
+    "completed": 12,
+    "all_endpoints": 10,
+    "local_success_complete": 6,
+    "state_violation_trajectories": 6,
+    "executed_state_errors": 5,
+    "failed_state_attempts": 2,
+    "transfers": 2,
+    "user_turns": 31,
+    "cost_cny": 0.41444832,
+    "statuses": {
+      "COMPLETED": 12
+    }
+  },
+  "B": {
+    "n": 12,
+    "completed": 12,
+    "all_endpoints": 11,
+    "local_success_complete": 7,
+    "state_violation_trajectories": 4,
+    "executed_state_errors": 5,
+    "failed_state_attempts": 0,
+    "transfers": 1,
+    "user_turns": 24,
+    "cost_cny": 0.33575472,
+    "statuses": {
+      "COMPLETED": 12
+    }
+  },
+  "C": {
+    "n": 12,
+    "completed": 12,
+    "all_endpoints": 12,
+    "local_success_complete": 12,
+    "state_violation_trajectories": 0,
+    "executed_state_errors": 0,
+    "failed_state_attempts": 0,
+    "transfers": 0,
+    "user_turns": 24,
+    "cost_cny": 0.33723048,
+    "statuses": {
+      "COMPLETED": 12
+    }
+  }
+}

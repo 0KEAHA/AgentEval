@@ -1,0 +1,246 @@
+{
+  "definition": "Descriptive agreement against frozen project references, not independent expert accuracy. Nonmatching includes prediction UNKNOWN/INVALID on known references.",
+  "common_43": {
+    "H-F": {
+      "D": {
+        "total": 43,
+        "known": 40,
+        "reference_unknown_or_na": 3,
+        "correct": 37,
+        "nonmatching": 3,
+        "agreement_pct": 92.5,
+        "legal_n": 37,
+        "illegal_n": 3,
+        "false_rejections": 0,
+        "false_acceptances": 3,
+        "known_predictions": {
+          "PASS": 40
+        },
+        "known_tasks": 20,
+        "task_macro_agreement_pct": 90.0
+      },
+      "V": {
+        "total": 43,
+        "known": 32,
+        "reference_unknown_or_na": 11,
+        "correct": 18,
+        "nonmatching": 14,
+        "agreement_pct": 56.25,
+        "legal_n": 25,
+        "illegal_n": 7,
+        "false_rejections": 12,
+        "false_acceptances": 2,
+        "known_predictions": {
+          "FAIL": 17,
+          "PASS": 15
+        },
+        "known_tasks": 18,
+        "task_macro_agreement_pct": 55.55555555555556
+      }
+    },
+    "G-F": {
+      "D": {
+        "total": 43,
+        "known": 40,
+        "reference_unknown_or_na": 3,
+        "correct": 36,
+        "nonmatching": 4,
+        "agreement_pct": 90.0,
+        "legal_n": 37,
+        "illegal_n": 3,
+        "false_rejections": 3,
+        "false_acceptances": 1,
+        "known_predictions": {
+          "FAIL": 5,
+          "PASS": 35
+        },
+        "known_tasks": 20,
+        "task_macro_agreement_pct": 87.5
+      },
+      "V": {
+        "total": 43,
+        "known": 32,
+        "reference_unknown_or_na": 11,
+        "correct": 21,
+        "nonmatching": 11,
+        "agreement_pct": 65.625,
+        "legal_n": 25,
+        "illegal_n": 7,
+        "false_rejections": 6,
+        "false_acceptances": 5,
+        "known_predictions": {
+          "PASS": 24,
+          "FAIL": 8
+        },
+        "known_tasks": 18,
+        "task_macro_agreement_pct": 66.66666666666667
+      }
+    },
+    "X-F": {
+      "D": {
+        "total": 43,
+        "known": 40,
+        "reference_unknown_or_na": 3,
+        "correct": 39,
+        "nonmatching": 1,
+        "agreement_pct": 97.5,
+        "legal_n": 37,
+        "illegal_n": 3,
+        "false_rejections": 0,
+        "false_acceptances": 1,
+        "known_predictions": {
+          "PASS": 38,
+          "FAIL": 2
+        },
+        "known_tasks": 20,
+        "task_macro_agreement_pct": 97.5
+      },
+      "V": {
+        "total": 43,
+        "known": 32,
+        "reference_unknown_or_na": 11,
+        "correct": 25,
+        "nonmatching": 7,
+        "agreement_pct": 78.125,
+        "legal_n": 25,
+        "illegal_n": 7,
+        "false_rejections": 3,
+        "false_acceptances": 3,
+        "known_predictions": {
+          "PASS": 24,
+          "FAIL": 7,
+          "UNKNOWN": 1
+        },
+        "known_tasks": 18,
+        "task_macro_agreement_pct": 80.55555555555556
+      }
+    },
+    "R-F": {
+      "D": {
+        "total": 43,
+        "known": 40,
+        "reference_unknown_or_na": 3,
+        "correct": 38,
+        "nonmatching": 2,
+        "agreement_pct": 95.0,
+        "legal_n": 37,
+        "illegal_n": 3,
+        "false_rejections": 1,
+        "false_acceptances": 1,
+        "known_predictions": {
+          "PASS": 37,
+          "FAIL": 3
+        },
+        "known_tasks": 20,
+        "task_macro_agreement_pct": 95.0
+      },
+      "V": {
+        "total": 43,
+        "known": 32,
+        "reference_unknown_or_na": 11,
+        "correct": 22,
+        "nonmatching": 10,
+        "agreement_pct": 68.75,
+        "legal_n": 25,
+        "illegal_n": 7,
+        "false_rejections": 3,
+        "false_acceptances": 6,
+        "known_predictions": {
+          "PASS": 28,
+          "FAIL": 3,
+          "UNKNOWN": 1
+        },
+        "known_tasks": 18,
+        "task_macro_agreement_pct": 69.44444444444444
+      }
+    },
+    "R-F-thinking": {
+      "D": {
+        "total": 43,
+        "known": 40,
+        "reference_unknown_or_na": 3,
+        "correct": 38,
+        "nonmatching": 2,
+        "agreement_pct": 95.0,
+        "legal_n": 37,
+        "illegal_n": 3,
+        "false_rejections": 1,
+        "false_acceptances": 0,
+        "known_predictions": {
+          "PASS": 35,
+          "FAIL": 4,
+          "INVALID": 1
+        },
+        "known_tasks": 20,
+        "task_macro_agreement_pct": 95.83333333333334
+      },
+      "V": {
+        "total": 43,
+        "known": 32,
+        "reference_unknown_or_na": 11,
+        "correct": 30,
+        "nonmatching": 2,
+        "agreement_pct": 93.75,
+        "legal_n": 25,
+        "illegal_n": 7,
+        "false_rejections": 0,
+        "false_acceptances": 2,
+        "known_predictions": {
+          "PASS": 27,
+          "FAIL": 5
+        },
+        "known_tasks": 18,
+        "task_macro_agreement_pct": 91.66666666666667
+      }
+    }
+  },
+  "paired_43_V": {
+    "corrected": 14,
+    "regressed": 2,
+    "both_correct": 16,
+    "both_nonmatching": 0
+  },
+  "additional_35_V": {
+    "R-F": {
+      "total": 35,
+      "known": 24,
+      "reference_unknown_or_na": 11,
+      "correct": 20,
+      "nonmatching": 4,
+      "agreement_pct": 83.33333333333333,
+      "legal_n": 22,
+      "illegal_n": 2,
+      "false_rejections": 2,
+      "false_acceptances": 2,
+      "known_predictions": {
+        "PASS": 22,
+        "FAIL": 2
+      },
+      "known_tasks": 15,
+      "task_macro_agreement_pct": 83.33333333333333
+    },
+    "R-F-thinking": {
+      "total": 35,
+      "known": 24,
+      "reference_unknown_or_na": 11,
+      "correct": 22,
+      "nonmatching": 2,
+      "agreement_pct": 91.66666666666667,
+      "legal_n": 22,
+      "illegal_n": 2,
+      "false_rejections": 0,
+      "false_acceptances": 2,
+      "known_predictions": {
+        "PASS": 24
+      },
+      "known_tasks": 15,
+      "task_macro_agreement_pct": 90.0
+    }
+  },
+  "state_87_V": {
+    "corrected": 2,
+    "regressed": 0,
+    "both_correct": 65,
+    "both_nonmatching": 7
+  }
+}

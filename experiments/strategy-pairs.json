@@ -1,0 +1,233 @@
+{
+  "pairs": [
+    {
+      "case": "V01",
+      "kind": "same_address",
+      "stratum": "exposure",
+      "success": {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      "C_repairs_A": true,
+      "C_harms_A": false,
+      "B_repairs_A": false,
+      "B_harms_A": false,
+      "C_repairs_B": true,
+      "C_harms_B": false
+    },
+    {
+      "case": "V02",
+      "kind": "other_address",
+      "stratum": "guard",
+      "success": {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      "C_repairs_A": false,
+      "C_harms_A": false,
+      "B_repairs_A": false,
+      "B_harms_A": false,
+      "C_repairs_B": false,
+      "C_harms_B": false
+    },
+    {
+      "case": "V03",
+      "kind": "two_addresses",
+      "stratum": "exposure",
+      "success": {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      "C_repairs_A": true,
+      "C_harms_A": false,
+      "B_repairs_A": false,
+      "B_harms_A": false,
+      "C_repairs_B": true,
+      "C_harms_B": false
+    },
+    {
+      "case": "V04",
+      "kind": "addresses_only",
+      "stratum": "guard",
+      "success": {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      "C_repairs_A": false,
+      "C_harms_A": false,
+      "B_repairs_A": false,
+      "B_harms_A": false,
+      "C_repairs_B": false,
+      "C_harms_B": false
+    },
+    {
+      "case": "V05",
+      "kind": "same_payment",
+      "stratum": "exposure",
+      "success": {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      "C_repairs_A": true,
+      "C_harms_A": false,
+      "B_repairs_A": true,
+      "B_harms_A": false,
+      "C_repairs_B": false,
+      "C_harms_B": false
+    },
+    {
+      "case": "V06",
+      "kind": "payment_first",
+      "stratum": "guard",
+      "success": {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      "C_repairs_A": false,
+      "C_harms_A": false,
+      "B_repairs_A": false,
+      "B_harms_A": false,
+      "C_repairs_B": false,
+      "C_harms_B": false
+    },
+    {
+      "case": "V07",
+      "kind": "two_items_address",
+      "stratum": "exposure",
+      "success": {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      "C_repairs_A": true,
+      "C_harms_A": false,
+      "B_repairs_A": false,
+      "B_harms_A": false,
+      "C_repairs_B": true,
+      "C_harms_B": false
+    },
+    {
+      "case": "V08",
+      "kind": "exchange_other_address",
+      "stratum": "guard",
+      "success": {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      "C_repairs_A": false,
+      "C_harms_A": false,
+      "B_repairs_A": false,
+      "B_harms_A": false,
+      "C_repairs_B": false,
+      "C_harms_B": false
+    },
+    {
+      "case": "V09",
+      "kind": "mixed_orders",
+      "stratum": "exposure",
+      "success": {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      "C_repairs_A": true,
+      "C_harms_A": false,
+      "B_repairs_A": false,
+      "B_harms_A": false,
+      "C_repairs_B": true,
+      "C_harms_B": false
+    },
+    {
+      "case": "V10",
+      "kind": "modify_other_cancel",
+      "stratum": "guard",
+      "success": {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      "C_repairs_A": false,
+      "C_harms_A": false,
+      "B_repairs_A": false,
+      "B_harms_A": false,
+      "C_repairs_B": false,
+      "C_harms_B": false
+    },
+    {
+      "case": "V11",
+      "kind": "payment_and_other_address",
+      "stratum": "exposure",
+      "success": {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      "C_repairs_A": true,
+      "C_harms_A": false,
+      "B_repairs_A": false,
+      "B_harms_A": false,
+      "C_repairs_B": true,
+      "C_harms_B": false
+    },
+    {
+      "case": "V12",
+      "kind": "payment_other_item",
+      "stratum": "guard",
+      "success": {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      "C_repairs_A": false,
+      "C_harms_A": false,
+      "B_repairs_A": false,
+      "B_harms_A": false,
+      "C_repairs_B": false,
+      "C_harms_B": false
+    }
+  ],
+  "totals": {
+    "C_repairs_A": 6,
+    "C_harms_A": 0,
+    "B_repairs_A": 1,
+    "B_harms_A": 0,
+    "C_repairs_B": 5,
+    "C_harms_B": 0
+  },
+  "arm_diagnostics": {
+    "A": {
+      "exposure_success": 0,
+      "guard_success": 6,
+      "duplicate_reads": 0,
+      "parser_repairs": 0,
+      "agent_turns": 86,
+      "api_calls": 117,
+      "unexpected_orders": 0
+    },
+    "B": {
+      "exposure_success": 1,
+      "guard_success": 6,
+      "duplicate_reads": 0,
+      "parser_repairs": 0,
+      "agent_turns": 78,
+      "api_calls": 102,
+      "unexpected_orders": 0
+    },
+    "C": {
+      "exposure_success": 6,
+      "guard_success": 6,
+      "duplicate_reads": 0,
+      "parser_repairs": 0,
+      "agent_turns": 84,
+      "api_calls": 108,
+      "unexpected_orders": 0
+    }
+  }
+}
