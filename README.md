@@ -1,21 +1,36 @@
-# AgentEval
+# AgentEval · Agent 评测与反馈优化
 
-**两次操作都返回成功，订单最后也改对了。客服 Agent 还是可能违规。**
+工具型客服 Agent 有两类容易被漏掉的错误。工具全部返回成功，操作顺序却违反业务规则。用户已经说过尝试无效，客服却让他再做一遍。这里分别用**工具回执**和**用户后续反应**追查原因。
 
-例如，顾客既要换商品，又要改地址。商品变更会锁定这笔订单。如果工具仍然接受后续的地址修改，只看最终数据库会把两种操作顺序都判成成功。AgentEval 把任务交付、过程合规和调用成本分开记录，用每次操作前的证据解释差异。
-
-[运行示例](#运行示例) · [实验设计与局限](experiments/README.md) · [回放校验器](src/agent_eval_lab/judges/order_state_v1.py) · [测试](tests/)
+| 研究问题 | 做法与结果 | 核查入口 |
+| --- | --- | --- |
+| **① 过程评测体系与 Judge 选型** | 按客户分组隔离 60 题，受控用户推进多轮交互。分开报告交付、合规、成本。四类 Judge 共享可见证据，合规参考一致率从 **56.25% 到 93.75%**（18/32 → 30/32）。另一组 40 题留出对照中，通用声明绑定贵 49.8%，两项一致数持平。 | [盲化](src/agent_eval_lab/blind.py) · [受控用户](src/agent_eval_lab/controlled_user.py) · [对照结果](experiments/README.md#judge) |
+| **② 状态回放校验与策略闭环** | 按订单关联调用和回执，零额外模型调用定位锁单后修改。将地址、付款变更排在商品修改前。用 270 份逐操作快照独立验收，目标达成且通过状态检查从 **6/12 到 12/12**，其中 6 个正常对照均通过。 | [回放](src/agent_eval_lab/judges/order_state_v1.py) · [验收器](src/agent_eval_lab/objective.py) · [策略对照](experiments/README.md#strategy) |
+| **③ 真实日志挖掘与防误改反馈** | 从 **2,811,774 条公开客服推文**重建回复链，核验引文、复查反例。单独研究对象、方面和指代范围。引入修改前诊断后，25 条已触发案例的改写率从 **100% 到 12%**，保留了此前被判退化的 12 条原稿。 | [挖掘与复核](src/agent_eval_lab/mining.py) · [命题归因](src/agent_eval_lab/feedback_binding_v2.py) · [真实案例与代价](experiments/feedback.md) |
 
 ## 运行示例
 
-使用 Python 3.12 和 uv。以下命令使用合成订单和本地汇总数据，无需模型密钥。
+Python 3.12 和 uv 即可。示例使用合成输入，统计脚本读脱敏逐条记录，无需模型密钥。
 
 ```bash
 uv sync --locked --python 3.12
-uv run --locked python -m agent_eval_lab.demo
-uv run --locked python scripts/summarize.py
+uv run --locked python scripts/summarize.py      # 复算 Judge、策略和改写率
+uv run --locked python -m agent_eval_lab.demo   # 同终态、不同操作顺序
+uv run --locked python scripts/feedback_demo.py  # 引文纠错、指代不明、保留原稿
 uv run --locked pytest -q
 ```
+
+## 从用户后续反应发现问题
+
+用户已约好技师，原回复建议提前记录网络速度和有线、无线测试结果。后置审核删除了这些准备步骤，只剩安慰。这个案例说明，命中“已经尝试过”这样的线索后，还要确认原建议是否真的重复。
+
+[重建同一用户回复链](scripts/traffic_routing_v3.py) → [检查说话人、引文和先后顺序](src/agent_eval_lab/mining.py) → [复核反例](experiments/feedback.md) → [有证据才允许修改](src/agent_eval_lab/repair.py)
+
+另一个独立原型研究“有一份打不开”到底指发票还是报告。[命题归因](src/agent_eval_lab/feedback_binding_v2.py)保留候选对象并请求补充上下文。这项实验没有参与上述 25 条改写回放。
+
+## 为什么看终态会漏判
+
+顾客要求换商品、改地址。商品变更会锁定这笔订单。如果工具仍接受后续写入，两种顺序都能得到相同的最终数据库。
 
 | 操作顺序 | 两个目标均达成 | 回放结果 | 独立快照验收 |
 | --- | --- | --- | --- |
@@ -48,14 +63,10 @@ flowchart LR
 | 如何判断策略是否有效？ | [快照验收](src/agent_eval_lab/objective.py)读取评测侧私有目标及逐操作前后态。演示里的回放器只读可见轨迹，无法访问验收答案。 |
 | 如何避免误改回复？ | [回复链重建](scripts/traffic_routing_v3.py)寻找同一用户后续反应，[命题归因](src/agent_eval_lab/feedback_binding_v2.py)区分共同对象和候选对象，[修改门控](src/agent_eval_lab/repair.py)要求原文证据或明确的能力限制。 |
 
-## 历史实验
+## 实验资料
 
-| 对照 | 观察 | 适用范围 |
-| --- | --- | --- |
-| 整体判断 → 来源审查 Rubric 加推理 | 合规一致数 18/32 → 30/32 | 43 条历史轨迹中参考明确的 32 条，修正 14 条、退化 2 条 |
-| 原策略 → 按订单规划依赖 | 业务目标达成且通过状态检查 6/12 → 12/12 | 6 个顺序风险任务和 6 个保护性对照，后者均为 6/6 |
-| 触发即改 → 先诊断再改 | 改写 25/25 → 3/25 | 同一批已见案例的开发回放，尚未验证新流量收益 |
+[方法、对照与适用范围](experiments/README.md) · [逐条 Judge 判定](experiments/judge-audit.json) · [36 次运行验收](experiments/strategy-audit.json) · [反馈复核记录](experiments/feedback-audit.json)
 
-[查看原始计数、对照组和未采用的方案](experiments/README.md)。仓库保留核心实现、合成示例和脱敏统计。历史在线实验依赖外部工具环境和冻结轨迹，离线脚本只复算所附数据。
+仓库只提供合成示例和脱敏数据。附带的 [原始归档核查脚本](scripts/audit_archive.py)需另有原始归档，能检查各方法收到的事件、逐操作快照和历史改写门控。它不会发起新的模型请求。
 
 零售场景的规则语义来自 [τ²-bench](https://github.com/sierra-research/tau2-bench/tree/989d3285ae669e49503324bdb9981bf14fccedeb)，其许可见 [MIT 原文](licenses/tau2-bench.txt)。以上分数采用项目自定义参考及指标。
